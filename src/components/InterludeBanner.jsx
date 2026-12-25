@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArrowRight, FileText } from 'lucide-react';
 import portrait from '../assets/nitesh-cutout.png';
 import { BG_IMAGES, PROFILE } from '../data/portfolioData';
 
@@ -18,20 +19,23 @@ export default function InterludeBanner({ onOpenResume }) {
               Code with <span>discipline</span>. Design with clarity. Ship with purpose.
             </h3>
             <p>
-              From transaction-safe PostgreSQL backends to isolated Playwright browser workers and liquid-glass interfaces — every project below solves a real problem end-to-end.
+              From transaction-safe PostgreSQL backends to isolated Playwright browser workers and polished interfaces — every project below solves a real problem end-to-end.
             </p>
             <div className="hero-btns">
               <a href="#projects" className="pill-btn solid">
-                Explore Projects
+                <span>Explore Projects</span>
+                <ArrowRight size={15} />
               </a>
               <button type="button" className="pill-btn" onClick={onOpenResume}>
-                Open Resume Snapshot
+                <FileText size={15} />
+                <span>Open Resume</span>
               </button>
             </div>
           </div>
 
           <div className="interlude-photo-slot">
-            <div className="interlude-halo" />
+            {/* Soft borderless ambient glow only — NO circle cutting across photo */}
+            <div className="interlude-soft-glow" />
             <img className="interlude-photo" src={portrait} alt={PROFILE.fullName} />
           </div>
         </div>

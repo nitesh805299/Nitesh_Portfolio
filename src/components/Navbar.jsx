@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FileText, Menu, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
@@ -34,11 +35,8 @@ export default function Navbar({ activeSection, hidden, onOpenResume }) {
 
         <div className="nav-right">
           <button className="resume-btn" type="button" onClick={onOpenResume}>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-              <path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3" />
-            </svg>
-            Resume
+            <FileText size={14} strokeWidth={2.2} />
+            <span>Resume</span>
           </button>
           <button
             className="mobile-menu-btn"
@@ -46,7 +44,7 @@ export default function Navbar({ activeSection, hidden, onOpenResume }) {
             aria-label="Toggle Menu"
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {menuOpen ? '×' : '☰'}
+            {menuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </nav>

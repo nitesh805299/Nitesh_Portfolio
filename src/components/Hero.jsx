@@ -1,15 +1,14 @@
 import React from 'react';
+import { Briefcase, ExternalLink } from 'lucide-react';
 import portrait from '../assets/nitesh-cutout.png';
 import { BG_IMAGES, PROFILE } from '../data/portfolioData';
 
 export default function Hero({ scrollY, onOpenResume }) {
-  // Smooth scroll-linked hide effect on the huge "PORTFOLIO" watermark & gentle portrait parallax
   const vh = typeof window !== 'undefined' ? window.innerHeight : 900;
-  const progress = Math.min(1, Math.max(0, scrollY / (vh * 0.62)));
+  const progress = Math.min(1, Math.max(0, scrollY / (vh * 0.6)));
   const watermarkOpacity = Math.max(0, 1 - progress * 1.45);
-  const watermarkShift = scrollY * 0.42;
-  const portraitShift = scrollY * 0.14;
-  const portraitOpacity = Math.max(0, 1 - progress * 0.85);
+  const watermarkShift = scrollY * 0.4;
+  const portraitShift = scrollY * 0.1;
 
   return (
     <header className="hero section-bg-wrap" id="home">
@@ -18,33 +17,32 @@ export default function Hero({ scrollY, onOpenResume }) {
         src={BG_IMAGES.hero}
         alt=""
         aria-hidden="true"
-        style={{ transform: `translateY(${scrollY * 0.12}px) scale(1.04)` }}
+        style={{ transform: `translateY(${scrollY * 0.1}px) scale(1.04)` }}
       />
-      <div className="section-bg-veil" />
+      <div className="section-bg-veil hero-veil" />
 
-      {/* PORTFOLIO watermark smoothly rises & hides as user scrolls */}
+      {/* Huge PORTFOLIO watermark smoothly rises and hides on scroll */}
       <div
         className="hero-watermark"
         style={{
-          transform: `translate(-50%, calc(-50% - ${watermarkShift}px)) scale(${1 + progress * 0.08})`,
+          transform: `translate(-50%, calc(-50% - ${watermarkShift}px)) scale(${1 + progress * 0.06})`,
           opacity: watermarkOpacity,
         }}
       >
         PORTFOLIO
       </div>
 
-      <div className="hero-ring" />
-      <div className="hero-ring hero-ring-2" />
+      {/* Clean borderless ambient glow behind portrait (NO overlapping circles!) */}
+      <div className="hero-portrait-glow" />
 
       <div
         className="hero-portrait-wrap"
-        style={{
-          transform: `translate(-50%, ${portraitShift}px)`,
-          opacity: portraitOpacity,
-        }}
+        style={{ transform: `translate(-50%, ${portraitShift}px)` }}
       >
         <img className="hero-portrait" src={portrait} alt={PROFILE.fullName} />
       </div>
+
+      {/* Tight bottom-edge seam blend only (never climbs over chest!) */}
       <div className="hero-bottom-fade" />
 
       <div className="container">
@@ -60,21 +58,16 @@ export default function Hero({ scrollY, onOpenResume }) {
             <h1 className="hero-name-accent">{PROFILE.firstName}</h1>
             <h2 className="hero-name-last">{PROFILE.lastName}</h2>
             <p className="hero-desc">
-              I engineer scalable end-to-end web systems and reliable backend APIs — pairing structured architecture with clean, liquid-glass digital experiences.
+              I engineer scalable end-to-end web systems and reliable backend APIs — pairing structured architecture with clean, modern digital experiences.
             </p>
             <div className="hero-btns">
               <button type="button" className="pill-btn solid" onClick={onOpenResume}>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                </svg>
-                View Resume
+                <ExternalLink size={15} strokeWidth={2.2} />
+                <span>View Resume</span>
               </button>
               <a href="#projects" className="pill-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <rect x="2" y="7" width="20" height="14" rx="2" />
-                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                </svg>
-                View Projects
+                <Briefcase size={15} strokeWidth={2.2} />
+                <span>View Projects</span>
               </a>
             </div>
           </div>
@@ -84,13 +77,13 @@ export default function Hero({ scrollY, onOpenResume }) {
             <h2 className="role-big">Developer</h2>
             <div className="role-sublist">
               <span className="role-tag-line">
-                <strong>•</strong> Backend Developer &amp; APIs
+                <span className="tag-dot" /> Backend Developer &amp; APIs
               </span>
               <span className="role-tag-line">
-                <strong>•</strong> UI/UX Design Developer
+                <span className="tag-dot" /> UI/UX Design Developer
               </span>
               <span className="role-tag-line">
-                <strong>•</strong> System Design &amp; Cloud
+                <span className="tag-dot" /> System Design &amp; Cloud
               </span>
             </div>
           </div>

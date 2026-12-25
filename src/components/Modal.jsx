@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { ExternalLink, Printer, X } from 'lucide-react';
 
 export default function Modal({ data, onClose }) {
   useEffect(() => {
@@ -22,7 +23,7 @@ export default function Modal({ data, onClose }) {
     >
       <div className="modal-box">
         <button type="button" className="modal-close" onClick={onClose} aria-label="Close">
-          ×
+          <X size={18} />
         </button>
         <span className="eyebrow">{data.eyebrow}</span>
         <h3>{data.title}</h3>
@@ -68,17 +69,19 @@ export default function Modal({ data, onClose }) {
         <div className="acc-actions" style={{ marginTop: 22 }}>
           {data.live && (
             <a className="acc-btn primary" href={data.live} target="_blank" rel="noopener noreferrer">
-              Live Demo ↗
+              <span>Live Demo</span>
+              <ExternalLink size={14} />
             </a>
           )}
           {data.repo && (
             <a className="acc-btn" href={data.repo} target="_blank" rel="noopener noreferrer">
-              View GitHub Repo
+              <span>View GitHub Repo</span>
             </a>
           )}
           {data.showPrint && (
             <button className="acc-btn primary" type="button" onClick={() => window.print()}>
-              Print / Save PDF
+              <Printer size={14} />
+              <span>Print / Save PDF</span>
             </button>
           )}
         </div>

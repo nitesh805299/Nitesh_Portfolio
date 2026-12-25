@@ -1,4 +1,5 @@
 import React from 'react';
+import { Award, Code2, Cpu, GraduationCap, Palette, Quote, Server } from 'lucide-react';
 import portrait from '../assets/nitesh-cutout.png';
 import {
   BG_IMAGES,
@@ -10,6 +11,13 @@ import {
   TECH_STACK,
 } from '../data/portfolioData';
 
+const PILLAR_ICONS = {
+  code: Code2,
+  server: Server,
+  palette: Palette,
+  cpu: Cpu,
+};
+
 export default function About() {
   return (
     <section className="block section-bg-wrap" id="about">
@@ -19,7 +27,8 @@ export default function About() {
       <div className="container">
         <div className="about-grid">
           <div className="about-visual reveal">
-            <div className="about-circle-glow" />
+            {/* Soft borderless ambient halo — zero lines crossing the portrait */}
+            <div className="about-ambient-glow" />
             <img className="about-portrait" src={portrait} alt={`${PROFILE.fullName} portrait`} />
           </div>
 
@@ -34,21 +43,26 @@ export default function About() {
             </p>
 
             <div className="pillar-grid">
-              {PILLARS.map((p) => (
-                <div className="liquid-glass corner-brackets pillar-card" key={p.title}>
-                  <span className="cb cb-tl" />
-                  <span className="cb cb-br" />
-                  <div className="pillar-icon">{p.icon}</div>
-                  <div>
-                    <h4>{p.title}</h4>
-                    <p>{p.desc}</p>
+              {PILLARS.map((p) => {
+                const Icon = PILLAR_ICONS[p.iconKey] || Code2;
+                return (
+                  <div className="liquid-glass corner-brackets pillar-card" key={p.title}>
+                    <span className="cb cb-tl" />
+                    <span className="cb cb-br" />
+                    <div className="pillar-icon">
+                      <Icon size={18} strokeWidth={2.1} />
+                    </div>
+                    <div>
+                      <h4>{p.title}</h4>
+                      <p>{p.desc}</p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="liquid-glass about-quote">
-              <span className="qmark">“</span>
+              <Quote size={20} className="quote-lucide" />
               <span>
                 Turning ideas into scalable, cloud-ready, and visually refined software — built with clean architecture from database to pixel.
               </span>
@@ -71,7 +85,10 @@ export default function About() {
             <span className="cb cb-tl" />
             <span className="cb cb-br" />
             <div className="cred-head">
-              <h3>Education &amp; Experience</h3>
+              <h3 className="cred-title-row">
+                <GraduationCap size={19} className="cred-icon" />
+                Education &amp; Experience
+              </h3>
               <span>// Profile</span>
             </div>
             {EXPERIENCE.map((item) => (
@@ -89,7 +106,10 @@ export default function About() {
             <span className="cb cb-tl" />
             <span className="cb cb-br" />
             <div className="cred-head">
-              <h3>Certifications &amp; Training</h3>
+              <h3 className="cred-title-row">
+                <Award size={19} className="cred-icon" />
+                Certifications &amp; Training
+              </h3>
               <span>// Verified</span>
             </div>
             {CERTIFICATIONS.map((item) => (
