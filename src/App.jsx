@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
+import TechStack from './components/TechStack';
+import Timeline from './components/Timeline';
 import InterludeBanner from './components/InterludeBanner';
 import Projects from './components/Projects';
 import Passions from './components/Passions';
@@ -23,9 +25,9 @@ const TICKER_ITEMS = [
 export default function App() {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('nitesh-theme') === 'light' ? 'light' : 'dark';
+      return localStorage.getItem('nitesh-theme-v2') === 'dark' ? 'dark' : 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
   const [scrollY, setScrollY] = useState(0);
@@ -35,20 +37,18 @@ export default function App() {
   const [modalData, setModalData] = useState(null);
   const lastScrollRef = useRef(0);
 
-  // Apply Midnight Navy (dark) or Warm Sand (light)
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     try {
-      localStorage.setItem('nitesh-theme', theme);
+      localStorage.setItem('nitesh-theme-v2', theme);
     } catch {
       // ignore storage restrictions
     }
   }, [theme]);
 
-  // Smooth scroll progress + auto-hide navbar on scroll down + hero parallax value
   useEffect(() => {
     let ticking = false;
-    const sectionIds = ['home', 'about', 'projects', 'interests', 'contact'];
+    const sectionIds = ['home', 'about', 'stack', 'projects', 'interests', 'contact'];
 
     const onScroll = () => {
       if (ticking) return;
@@ -83,7 +83,6 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Spotlight mouse tracking inside liquid-glass cards
   useEffect(() => {
     const onMove = (e) => {
       const card = e.target.closest?.('.liquid-glass');
@@ -96,7 +95,6 @@ export default function App() {
     return () => window.removeEventListener('mousemove', onMove);
   }, []);
 
-  // Scroll reveal observer
   useEffect(() => {
     const obs = new IntersectionObserver(
       (entries) => {
@@ -114,6 +112,7 @@ export default function App() {
   }, []);
 
   const openResume = () => setModalData(RESUME_MODAL);
+  const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
 
   return (
     <>
@@ -121,9 +120,14 @@ export default function App() {
       <div className="blueprint-grid" />
       <div className="aurora aurora-a" />
       <div className="aurora aurora-b" />
-      <div className="aurora aurora-c" />
 
-      <Navbar activeSection={activeSection} hidden={navHidden} onOpenResume={openResume} />
+      <Navbar
+        activeSection={activeSection}
+        hidden={navHidden}
+        onOpenResume={openResume}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
 
       <Hero scrollY={scrollY} onOpenResume={openResume} />
 
@@ -139,21 +143,13 @@ export default function App() {
       </div>
 
       <About />
+      <TechStack />
+      <Timeline />
       <InterludeBanner onOpenResume={openResume} />
       <Projects onOpenCase={setModalData} />
       <Passions />
       <Contact />
       <Footer />
-
-      <button
-        className="theme-fab"
-        type="button"
-        aria-label="Switch Theme"
-        onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-      >
-        <span className="theme-swatch" />
-        <span>{theme === 'dark' ? 'Midnight Navy' : 'Warm Sand'}</span>
-      </button>
 
       <Modal data={modalData} onClose={() => setModalData(null)} />
     </>

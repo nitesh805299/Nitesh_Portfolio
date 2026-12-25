@@ -1,14 +1,11 @@
 import React from 'react';
 import { ArrowRight, FileText } from 'lucide-react';
 import portrait from '../assets/nitesh-cutout.png';
-import { BG_IMAGES, PROFILE } from '../data/portfolioData';
+import { PROFILE } from '../data/portfolioData';
 
 export default function InterludeBanner({ onOpenResume }) {
   return (
-    <section className="interlude section-bg-wrap">
-      <img className="section-bg-img" src={BG_IMAGES.interlude} alt="" aria-hidden="true" />
-      <div className="section-bg-veil" />
-
+    <section className="interlude">
       <div className="container">
         <div className="liquid-glass corner-brackets interlude-card reveal">
           <span className="cb cb-tl" />
@@ -16,10 +13,10 @@ export default function InterludeBanner({ onOpenResume }) {
           <div className="interlude-copy">
             <span className="eyebrow">// Engineering Philosophy</span>
             <h3>
-              Code with <span>discipline</span>. Design with clarity. Ship with purpose.
+              Code with <span className="serif-it">discipline.</span> Design with clarity. Ship with purpose.
             </h3>
             <p>
-              From transaction-safe PostgreSQL backends to isolated Playwright browser workers and polished interfaces — every project below solves a real problem end-to-end.
+              From transaction-safe PostgreSQL backends to isolated Playwright browser workers and clean interfaces — every project below solves a real problem end-to-end.
             </p>
             <div className="hero-btns">
               <a href="#projects" className="pill-btn solid">
@@ -33,9 +30,8 @@ export default function InterludeBanner({ onOpenResume }) {
             </div>
           </div>
 
+          {/* Pure crisp portrait — zero glow, zero shadow, zero circle */}
           <div className="interlude-photo-slot">
-            {/* Soft borderless ambient glow only — NO circle cutting across photo */}
-            <div className="interlude-soft-glow" />
             <img className="interlude-photo" src={portrait} alt={PROFILE.fullName} />
           </div>
         </div>

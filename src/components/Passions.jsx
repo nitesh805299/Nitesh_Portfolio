@@ -11,8 +11,10 @@ export default function Passions() {
 
       <div className="container">
         <div className="accordion-header reveal">
-          <span className="eyebrow">// My Passions</span>
-          <h2 className="sec-heading">Beyond The Code</h2>
+          <span className="eyebrow">// 05 • My Passions</span>
+          <h2 className="sec-heading">
+            Beyond <span className="serif-it">The Code.</span>
+          </h2>
           <p className="sec-sub">What keeps me curious, creative, and balanced away from the keyboard.</p>
         </div>
 

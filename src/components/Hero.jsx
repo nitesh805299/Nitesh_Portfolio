@@ -1,49 +1,35 @@
 import React from 'react';
 import { Briefcase, ExternalLink } from 'lucide-react';
 import portrait from '../assets/nitesh-cutout.png';
-import { BG_IMAGES, PROFILE } from '../data/portfolioData';
+import { PROFILE } from '../data/portfolioData';
 
 export default function Hero({ scrollY, onOpenResume }) {
   const vh = typeof window !== 'undefined' ? window.innerHeight : 900;
   const progress = Math.min(1, Math.max(0, scrollY / (vh * 0.6)));
   const watermarkOpacity = Math.max(0, 1 - progress * 1.45);
   const watermarkShift = scrollY * 0.4;
-  const portraitShift = scrollY * 0.1;
+  const portraitShift = scrollY * 0.08;
 
   return (
-    <header className="hero section-bg-wrap" id="home">
-      <img
-        className="section-bg-img"
-        src={BG_IMAGES.hero}
-        alt=""
-        aria-hidden="true"
-        style={{ transform: `translateY(${scrollY * 0.1}px) scale(1.04)` }}
-      />
-      <div className="section-bg-veil hero-veil" />
-
+    <header className="hero" id="home">
       {/* Huge PORTFOLIO watermark smoothly rises and hides on scroll */}
       <div
         className="hero-watermark"
         style={{
-          transform: `translate(-50%, calc(-50% - ${watermarkShift}px)) scale(${1 + progress * 0.06})`,
+          transform: `translate(-50%, calc(-50% - ${watermarkShift}px)) scale(${1 + progress * 0.05})`,
           opacity: watermarkOpacity,
         }}
       >
         PORTFOLIO
       </div>
 
-      {/* Clean borderless ambient glow behind portrait (NO overlapping circles!) */}
-      <div className="hero-portrait-glow" />
-
+      {/* Completely clean cutout portrait — ZERO color haze, ZERO shadow, ZERO mask over suit! */}
       <div
         className="hero-portrait-wrap"
         style={{ transform: `translate(-50%, ${portraitShift}px)` }}
       >
         <img className="hero-portrait" src={portrait} alt={PROFILE.fullName} />
       </div>
-
-      {/* Tight bottom-edge seam blend only (never climbs over chest!) */}
-      <div className="hero-bottom-fade" />
 
       <div className="container">
         <div className="hero-inner">

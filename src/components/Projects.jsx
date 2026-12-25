@@ -27,8 +27,10 @@ export default function Projects({ onOpenCase }) {
       <div className="container">
         <div className="projects-top-bar reveal">
           <div>
-            <span className="eyebrow">// Creative Works</span>
-            <h2 className="sec-heading">Featured Projects</h2>
+            <span className="eyebrow">// 04 • Creative Works</span>
+            <h2 className="sec-heading">
+              Featured <span className="serif-it">Projects.</span>
+            </h2>
             <p className="sec-sub">
               Seamless looping showcase — click any strip or use arrows to keep cycling infinitely through my work.
             </p>
