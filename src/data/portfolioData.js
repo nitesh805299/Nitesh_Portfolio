@@ -3,6 +3,7 @@ import awsClubShot from '../assets/aws-club-shot.png';
 import campusfixShot from '../assets/campusfix-shot.png';
 import greenVatikaShot from '../assets/greenvatika-shot.png';
 import nautixOrcaShot from '../assets/nautix-orca.jpg';
+import rasikaShot from '../assets/rasika-shot.png';
 
 export const PROFILE = {
   firstName: 'Nitesh',
@@ -58,8 +59,8 @@ export const PILLARS = [
 ];
 
 export const STATS = [
-  { num: '29+', label: 'GitHub Repos' },
-  { num: '6', label: 'Flagship Projects' },
+  { num: '30+', label: 'GitHub Repos' },
+  { num: '7', label: 'Flagship Projects' },
   { num: '7.5', label: 'CGPA @ AKGEC' },
   { num: '2028', label: 'B.Tech CSE Grad' },
 ];
@@ -121,10 +122,28 @@ export const TECH_STACK = [
 
 export const PROJECTS = [
   {
-    id: 'booksbin',
+    id: 'rasika',
     num: '01',
+    shortTitle: 'Rasika',
+    eyebrow: '01 // Full-Stack • QR Ordering & KDS',
+    title: 'Rasika Restaurant',
+    desc: 'Full-stack 100% pure vegetarian restaurant platform featuring HMAC-signed table QR ordering (60 dishes), real-time SSE Kitchen Display (KDS), privacy-safe combined billing, and WhatsApp automation.',
+    tags: ['Node.js', 'Express 5', 'PostgreSQL', 'SSE', 'Razorpay'],
+    image: rasikaShot,
+    live: 'https://rasika-restaurant-9262.onrender.com',
+    repo: 'https://github.com/nitesh805299/Rasika-Restaurant-',
+    highlights: [
+      '60 pure veg & Jain dishes across 9 categories with bilingual EN/HI toggle, table reservations, multi-round bill merging, and live SSE order tracking + 5★ Google Review funnel.',
+      'Real-time Kitchen Display System (/kitchen), Captain POS (/captain), Pickup TV (/display), and 9-tab Owner Admin (/admin) with printable HMAC-SHA256 signed QR stands.',
+      'Hardened Express 5 security: server-side 5% GST & coupon pricing, Idempotency-Key deduplication, HttpOnly JWT + RBAC, privacy-safe wa.me bills, and 12/12 automated tests.',
+    ],
+    stack: ['Node.js', 'Express 5', 'PostgreSQL', 'SQLite', 'SSE', 'Zod v4', 'Razorpay', 'Tailwind CSS', 'n8n / WhatsApp'],
+  },
+  {
+    id: 'booksbin',
+    num: '02',
     shortTitle: 'BooksBin',
-    eyebrow: '01 // Full-Stack • 3D Storefront',
+    eyebrow: '02 // Full-Stack • 3D Storefront',
     title: 'BooksBin Bookstore',
     desc: 'Full-stack Indian online bookstore (INR ₹) featuring an interactive 3D bookshelf storefront (incl. Hindi Literature), 593 titles across 12 shelves, atomic stock reservation, and an Admin Dashboard.',
     tags: ['Next.js 16', 'Express 5', 'TypeScript', 'PostgreSQL', 'Prisma 7'],
@@ -140,9 +159,9 @@ export const PROJECTS = [
   },
   {
     id: 'revisex',
-    num: '02',
+    num: '03',
     shortTitle: 'ReviseX',
-    eyebrow: '02 // Browser Automation • SaaS',
+    eyebrow: '03 // Browser Automation • SaaS',
     title: 'ReviseX Visual Editor',
     desc: 'No-code visual website editing and review platform running isolated Playwright/Chromium workers. Compare Original vs Edited views and share read-only diff links without touching production code.',
     tags: ['React / Vite', 'Playwright', 'Node.js', 'MongoDB', 'Vercel Services'],
@@ -158,9 +177,9 @@ export const PROJECTS = [
   },
   {
     id: 'nautix-orca',
-    num: '03',
+    num: '04',
     shortTitle: 'Nautix Orca AI',
-    eyebrow: '03 // AI-Powered Marine Intelligence',
+    eyebrow: '04 // AI-Powered Marine Intelligence',
     title: 'Nautix — Orca AI Project',
     desc: 'AI-powered marine decision-support platform empowering fishermen, researchers, and coastal authorities with real-time weather forecasts, PFZ zones, safety alerts, smart routing, and a multi-language AI assistant.',
     tags: ['Multi-Agent AI', 'FastAPI', 'xarray / NetCDF4', 'Node.js', 'React'],
@@ -176,9 +195,9 @@ export const PROJECTS = [
   },
   {
     id: 'aws',
-    num: '04',
+    num: '05',
     shortTitle: 'AWS Club',
-    eyebrow: '04 // Campus Cloud Community',
+    eyebrow: '05 // Campus Cloud Community',
     title: 'AWS Cloud Club — AKGEC',
     desc: 'Official student-driven website for AWS Cloud Club at AKGEC — showcasing technical domains, active members, upcoming events, club mission, and the member registration workflow.',
     tags: ['React 19', 'Vite 8', 'Tailwind CSS 4', 'React Router 7'],
@@ -193,9 +212,9 @@ export const PROJECTS = [
   },
   {
     id: 'campusfix',
-    num: '05',
+    num: '06',
     shortTitle: 'CampusFix',
-    eyebrow: '05 // 6-Role RBAC & SLA Portal',
+    eyebrow: '06 // 6-Role RBAC & SLA Portal',
     title: 'CampusFix — AKGEC',
     desc: 'Unified campus complaint, maintenance & SLA governance portal for AKGEC with 6-role RBAC (Student, Faculty, Staff, Technician, Coordinator & Admin), automated ticket deadlines, and audit tracking.',
     tags: ['React 18', 'Three.js / R3F', 'Framer Motion', 'Recharts', 'JWT Auth'],
@@ -211,9 +230,9 @@ export const PROJECTS = [
   },
   {
     id: 'greenvatika',
-    num: '06',
+    num: '07',
     shortTitle: 'Green Vatika',
-    eyebrow: '06 // Responsive Plant Storefront',
+    eyebrow: '07 // Responsive Plant Storefront',
     title: 'Green Vatika — Plant Website',
     desc: 'Clean, nature-inspired responsive plant storefront website built with HTML, CSS, JavaScript, and Tailwind CSS — focused on lush visual presentation, smooth scrolling, and mobile-first layouts.',
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Tailwind CSS'],

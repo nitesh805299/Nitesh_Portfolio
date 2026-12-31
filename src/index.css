@@ -985,6 +985,26 @@ html[data-theme='light'] .acc-vertical-label .v-num { background: rgba(244, 237,
 .acc-btn:hover { border-color: var(--border-strong); transform: translateY(-2px); }
 .acc-btn.primary { background: var(--btn-solid-bg); color: var(--btn-solid-text); border-color: var(--border-strong); }
 
+/* Keep 7-card Projects deck as spacious and legible as Beyond The Code */
+#projects .acc-card:not(.active) { flex: 0.56; min-width: 64px; }
+#projects .acc-card:hover:not(.active) { flex: 0.78; }
+#projects .acc-card.active { flex: 6.2; }
+#projects .acc-content { width: 48%; min-width: 310px; max-width: 390px; padding: 30px 22px 30px 30px; }
+#projects .acc-card.active .acc-overlay,
+html[data-theme='light'] #projects .acc-card.active .acc-overlay {
+  background: linear-gradient(
+    90deg,
+    var(--surface) 0%,
+    color-mix(in srgb, var(--surface) 94%, transparent) 26%,
+    color-mix(in srgb, var(--surface) 74%, transparent) 42%,
+    color-mix(in srgb, var(--surface) 28%, transparent) 53%,
+    rgba(0, 0, 0, 0) 63%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+#projects .acc-actions { flex-wrap: nowrap; gap: 7px; }
+#projects .acc-btn { padding: 7px 12px; font-size: 0.74rem; white-space: nowrap; }
+
 .more-repos { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; align-items: center; }
 .more-repos a {
   text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 0.73rem;
@@ -1104,12 +1124,14 @@ footer { border-top: 1px solid var(--glass-border); background: var(--bg-deep); 
   .interlude-copy { padding-bottom: 16px; }
   .interlude-photo-slot { height: 220px; }
   .accordion-deck { flex-direction: column; height: auto; }
-  .acc-card, .acc-card.active { flex: none; min-height: 82px; border-radius: 20px; }
-  .acc-card.active { min-height: 360px; }
+  .acc-card, .acc-card.active, #projects .acc-card:not(.active), #projects .acc-card.active { flex: none; min-height: 82px; border-radius: 20px; }
+  .acc-card.active, #projects .acc-card.active { min-height: 360px; }
   .acc-vertical-label { flex-direction: row; justify-content: flex-start; align-items: center; padding: 0 22px; }
   .acc-vertical-label .v-title { writing-mode: horizontal-tb; transform: none; }
-  .acc-content { width: 100%; min-width: 0; max-width: 100%; padding: 28px 24px; }
-  .acc-card.active .acc-overlay, html[data-theme='light'] .acc-card.active .acc-overlay {
+  .acc-content, #projects .acc-content { width: 100%; min-width: 0; max-width: 100%; padding: 28px 24px; }
+  #projects .acc-actions { flex-wrap: wrap; }
+  .acc-card.active .acc-overlay, html[data-theme='light'] .acc-card.active .acc-overlay,
+  #projects .acc-card.active .acc-overlay, html[data-theme='light'] #projects .acc-card.active .acc-overlay {
     background: linear-gradient(180deg, var(--surface) 0%, var(--surface) 58%, rgba(0, 0, 0, 0) 85%);
   }
   .contact-portrait-bg { display: none; }

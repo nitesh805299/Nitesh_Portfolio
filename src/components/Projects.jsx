@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, Info } from 'lucide-react';
 import { BG_IMAGES, MORE_REPOS, PROJECTS } from '../data/portfolioData';
 
@@ -8,16 +8,6 @@ export default function Projects({ onOpenCase }) {
 
   const goNext = () => setActiveIndex((prev) => (prev + 1) % total);
   const goPrev = () => setActiveIndex((prev) => (prev - 1 + total) % total);
-
-  // Rotate deck infinitely so after #6 Green Vatika, #1 BooksBin immediately loops back!
-  const orderedProjects = useMemo(() => {
-    const out = [];
-    for (let offset = 0; offset < total; offset++) {
-      const idx = (activeIndex + offset) % total;
-      out.push({ proj: PROJECTS[idx], originalIdx: idx, isActive: offset === 0 });
-    }
-    return out;
-  }, [activeIndex, total]);
 
   return (
     <section className="block section-bg-wrap" id="projects">
@@ -32,7 +22,7 @@ export default function Projects({ onOpenCase }) {
               Featured <span className="serif-it">Projects.</span>
             </h2>
             <p className="sec-sub">
-              Seamless looping showcase — click any strip or use arrows to keep cycling infinitely through my work.
+              Interactive accordion showcase — click any strip or use arrows to expand projects right in place.
             </p>
           </div>
 
@@ -62,22 +52,24 @@ export default function Projects({ onOpenCase }) {
         </div>
 
         <div className="accordion-deck reveal">
-          {orderedProjects.map(({ proj, originalIdx, isActive }) => (
-            <article
-              key={proj.id}
-              className={`acc-card ${isActive ? 'active' : ''}`}
-              onClick={(e) => {
-                if (e.target.closest('a') || e.target.closest('button')) return;
-                setActiveIndex(originalIdx);
-              }}
-            >
-              <img className="acc-bg right-focus" src={proj.image} alt={proj.title} />
-              <div className="acc-overlay" />
+          {PROJECTS.map((proj, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <article
+                key={proj.id}
+                className={`acc-card ${isActive ? 'active' : ''}`}
+                onClick={(e) => {
+                  if (e.target.closest('a') || e.target.closest('button')) return;
+                  setActiveIndex(idx);
+                }}
+              >
+                <img className="acc-bg right-focus" src={proj.image} alt={proj.title} />
+                <div className="acc-overlay" />
 
-              <div className="acc-vertical-label">
-                <span className="v-num">{proj.num}</span>
-                <span className="v-title">{proj.shortTitle}</span>
-              </div>
+                <div className="acc-vertical-label">
+                  <span className="v-num">{proj.num}</span>
+                  <span className="v-title">{proj.shortTitle}</span>
+                </div>
 
               <div className="acc-content">
                 <span className="acc-tag-top">{proj.eyebrow}</span>
@@ -113,8 +105,9 @@ export default function Projects({ onOpenCase }) {
                   </button>
                 </div>
               </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
 
         {/* Loop dots */}
